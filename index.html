@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1321">
+  <title>TEMPER — булавка, чтобы не отвечать сгоряча</title>
+  <meta name="description" content="Вымышленная булавка, которая ослабляет первую реакцию на обращённые к вам слова. Как действует замок, как носить и когда лучше снять булавку.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/cover.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="fastened">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="temper-logo" viewBox="0 0 64 42"><path class="spring-arm" d="M29.000 4.000 L18.000 4.000 L15.781 4.145 L13.600 4.579 L11.494 5.294 L9.500 6.278 L7.651 7.513 L5.979 8.979 L4.513 10.651 L3.278 12.500 L2.294 14.494 L1.579 16.600 L1.145 18.781 L1.000 21.000 L1.145 23.219 L1.579 25.400 L2.294 27.506 L3.278 29.500 L4.513 31.349 L5.979 33.021 L7.651 34.487 L9.500 35.722 L11.494 36.706 L13.600 37.421 L15.781 37.855 L18.000 38.000 L31.000 38.000 L39.000 30.000 L18.000 30.000 L16.825 29.923 L15.671 29.693 L14.556 29.315 L13.500 28.794 L12.521 28.140 L11.636 27.364 L10.860 26.479 L10.206 25.500 L9.685 24.444 L9.307 23.329 L9.077 22.175 L9.000 21.000 L9.077 19.825 L9.307 18.671 L9.685 17.556 L10.206 16.500 L10.860 15.521 L11.636 14.636 L12.521 13.860 L13.500 13.206 L14.556 12.685 L15.671 12.307 L16.825 12.077 L18.000 12.000 L21.000 12.000 Z" fill="currentColor"/><path class="latch-arm" d="M35.000 4.000 L46.000 4.000 L48.219 4.145 L50.400 4.579 L52.506 5.294 L54.500 6.278 L56.349 7.513 L58.021 8.979 L59.487 10.651 L60.722 12.500 L61.706 14.494 L62.421 16.600 L62.855 18.781 L63.000 21.000 L62.855 23.219 L62.421 25.400 L61.706 27.506 L60.722 29.500 L59.487 31.349 L58.021 33.021 L56.349 34.487 L54.500 35.722 L52.506 36.706 L50.400 37.421 L48.219 37.855 L46.000 38.000 L35.000 38.000 L43.000 30.000 L46.000 30.000 L47.175 29.923 L48.329 29.693 L49.444 29.315 L50.500 28.794 L51.479 28.140 L52.364 27.364 L53.140 26.479 L53.794 25.500 L54.315 24.444 L54.693 23.329 L54.923 22.175 L55.000 21.000 L54.923 19.825 L54.693 18.671 L54.315 17.556 L53.794 16.500 L53.140 15.521 L52.364 14.636 L51.479 13.860 L50.500 13.206 L49.444 12.685 L48.329 12.307 L47.175 12.077 L46.000 12.000 L27.000 12.000 Z" fill="currentColor"/></symbol>
+    <symbol id="pin-logo" viewBox="0 0 52 34">
+      <g transform="rotate(-23 26 17)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M37 23H10a5.9 5.9 0 1 1 5.8-6 4.1 4.1 0 1 1-4-4.1L41 11"/>
+        <path d="M33 11h9a6 6 0 0 1 0 12h-9l2.4-3h6.2a3 3 0 0 0 0-6h-6.2Z" fill="currentColor" stroke-width="1.2"/>
+      </g>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6C9 4.3 5.8 4 2.5 4.7V19c3.3-.7 6.3-.5 9.5 1 3.2-1.5 6.2-1.7 9.5-1V4.7C18.2 4 15 4.3 12 6Zm0 0v14"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="unlock" viewBox="0 0 42 28">
+      <path d="M31 23H8a4.7 4.7 0 1 1 4.5-4.5 3.2 3.2 0 1 1-3.8-3.1L35 4M27 15h7a4 4 0 0 1 0 8h-7l2-2h4a2 2 0 1 0 0-4h-4z"/>
+    </symbol>
+    <symbol id="audio" viewBox="0 0 24 24">
+      <path d="m4 9 3.5 0 5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M18.5 6a9 9 0 0 1 0 12"/>
+    </symbol>
+  </svg>
+
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="#start"><svg aria-hidden="true" class="temper-mark"><use href="#temper-logo"/></svg><span>TEMPER</span></a>
+
+      <nav id="navigation" aria-label="Разделы">
+        <a href="#device">Булавка</a>
+        <a href="#meeting">Два разговора</a>
+        <a href="#moment">Попробовать</a>
+        <a href="#wear">Как носить</a>
+        <a href="#case">Комплект</a>
+      </nav>
+      <a href="#order" class="outline small"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14l1.5 14h-17L5 7zm3 2V6a4 4 0 0 1 8 0v3"/></svg>Купить</a>
+      <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="start" aria-label="Булавка «TEMPER»">
+      <div class="camera" aria-hidden="true"><div class="lens">
+        <div class="photo">
+          <img src="assets/cover.webp" width="1672" height="941" alt="" fetchpriority="high">
+          <div class="shine"></div>
+        </div>
+        <div class="optical-cut" aria-hidden="true"></div>
+      </div></div>
+      <div class="wrap hero panel">
+        <div class="hero-copy">
+          <h1>Булавка, чтобы<br>не&nbsp;отвечать<br> <em>сгоряча</em></h1>
+          <p>Застегните её на&nbsp;одежде. Живую речь слышно как обычно, но&nbsp;критика меньше задевает, а&nbsp;добрые слова слабее трогают</p>
+          <div class="actions">
+            <a class="primary" href="#device">
+              <svg aria-hidden="true" class="cta-pin"><use href="#pin-logo"/></svg>Рассмотреть
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="study" id="device">
+        <div class="study-head wrap">
+          <h2>Английская булавка <em>40&nbsp;мм</em></h2>
+          <p>Матовый титан, до 12 часов работы</p>
+        </div>
+        <div class="dock">
+        <div class="model">
+          <div id="object">
+            <img src="assets/closed.webp" class="fallback folded" alt="">
+            <img src="assets/open.webp" class="fallback spread" alt="">
+            <canvas id="animation" hidden width="1020" height="552" aria-hidden="true"></canvas>
+            <canvas id="pin" hidden tabindex="0" aria-label="3D-модель булавки. Поворачивайте мышью или клавишами со стрелками. Пробел открывает и закрывает замок"></canvas>
+          </div>
+        </div>
+        </div>
+        <div class="study-foot wrap">
+          <p>Приколите булавку к&nbsp;подкладке и&nbsp;закройте замок. Снаружи её&nbsp;не&nbsp;видно</p>
+          <div class="model-controls">
+            <button type="button" id="toggle" class="outline"><svg class="icon" aria-hidden="true"><use href="#unlock"/></svg><span>Расстегнуть</span></button>
+            <button type="button" class="outline" id="revolve"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5.5"/><path d="M12 3v18" stroke-dasharray="2 3"/></svg>Повернуть</button>
+            <button type="button" id="reset" class="round" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 8a8 8 0 1 1-1 6M4 3v6h6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="how panel" id="action">
+        <div class="fabric" aria-hidden="true"><canvas class="light" data-field="latch"></canvas></div>
+        <div class="grid wrap">
+          <button type="button" class="macro" data-lock aria-label="Расстегнуть булавку" aria-pressed="true">
+            <img class="macro-still" src="assets/latch.webp" alt="">
+            <canvas class="plates" width="924" height="792" hidden aria-hidden="true"></canvas>
+            <span class="spark" aria-hidden="true"></span>
+          </button>
+          <div class="how-copy">
+            <h2>Когда замок<br><em>закрыт</em></h2>
+            <p class="law" aria-live="polite">Вы слышите голос так&nbsp;же отчётливо, но&nbsp;первая реакция на&nbsp;слова собеседника слабее</p>
+            <p>И&nbsp;упрёк, и&nbsp;признание в&nbsp;любви тронут вас меньше. Выбрать что-то одно нельзя</p>
+            <p>Булавка действует только на&nbsp;живую речь, обращённую к&nbsp;вам. При угрозе оставьте её в футляре</p>
+            <div class="response-rails" aria-label="Что меняет застёжка"><svg class="clasp-state" viewBox="-8 -3 80 48" aria-hidden="true"><path class="spring-arm" d="M29.000 4.000 L18.000 4.000 L15.781 4.145 L13.600 4.579 L11.494 5.294 L9.500 6.278 L7.651 7.513 L5.979 8.979 L4.513 10.651 L3.278 12.500 L2.294 14.494 L1.579 16.600 L1.145 18.781 L1.000 21.000 L1.145 23.219 L1.579 25.400 L2.294 27.506 L3.278 29.500 L4.513 31.349 L5.979 33.021 L7.651 34.487 L9.500 35.722 L11.494 36.706 L13.600 37.421 L15.781 37.855 L18.000 38.000 L31.000 38.000 L39.000 30.000 L18.000 30.000 L16.825 29.923 L15.671 29.693 L14.556 29.315 L13.500 28.794 L12.521 28.140 L11.636 27.364 L10.860 26.479 L10.206 25.500 L9.685 24.444 L9.307 23.329 L9.077 22.175 L9.000 21.000 L9.077 19.825 L9.307 18.671 L9.685 17.556 L10.206 16.500 L10.860 15.521 L11.636 14.636 L12.521 13.860 L13.500 13.206 L14.556 12.685 L15.671 12.307 L16.825 12.077 L18.000 12.000 L21.000 12.000 Z" fill="currentColor"/><path class="latch-arm" d="M35.000 4.000 L46.000 4.000 L48.219 4.145 L50.400 4.579 L52.506 5.294 L54.500 6.278 L56.349 7.513 L58.021 8.979 L59.487 10.651 L60.722 12.500 L61.706 14.494 L62.421 16.600 L62.855 18.781 L63.000 21.000 L62.855 23.219 L62.421 25.400 L61.706 27.506 L60.722 29.500 L59.487 31.349 L58.021 33.021 L56.349 34.487 L54.500 35.722 L52.506 36.706 L50.400 37.421 L48.219 37.855 L46.000 38.000 L35.000 38.000 L43.000 30.000 L46.000 30.000 L47.175 29.923 L48.329 29.693 L49.444 29.315 L50.500 28.794 L51.479 28.140 L52.364 27.364 L53.140 26.479 L53.794 25.500 L54.315 24.444 L54.693 23.329 L54.923 22.175 L55.000 21.000 L54.923 19.825 L54.693 18.671 L54.315 17.556 L53.794 16.500 L53.140 15.521 L52.364 14.636 L51.479 13.860 L50.500 13.206 L49.444 12.685 L48.329 12.307 L47.175 12.077 L46.000 12.000 L27.000 12.000 Z" fill="currentColor"/></svg>
+              <div><span>Голос</span><i class="rail voice" aria-hidden="true"></i><strong>Без изменений</strong></div>
+              <div><span>Первая реакция</span><i class="rail emotion" aria-hidden="true"></i><strong id="emotion-state">Слабее</strong></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="primary operate" data-lock aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#unlock"/></svg><span>Расстегнуть</span>
+              </button>
+              <a class="link" href="#meeting">Проверить в разговоре</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="duet" aria-label="Одна булавка в двух разговорах">
+      <div class="cut" aria-hidden="true">
+        <div class="exposure">
+          <div class="location office">
+            <img src="assets/before.webp" alt="">
+            <img class="composed" src="assets/meeting.webp" alt="">
+          </div>
+          <div class="location kitchen">
+            <img src="assets/after.webp" alt="">
+            <img class="composed" src="assets/dinner.webp" alt="">
+          </div>
+          <div class="veil"></div><div class="film-light"></div>
+        </div>
+      </div>
+      <article id="meeting" class="shot">
+        <div class="mobile-shot office" aria-hidden="true">
+          <img src="assets/before.webp" alt="">
+          <img class="composed" src="assets/meeting.webp" alt="">
+          <div class="film-light"></div>
+        </div>
+        <div class="wrap">
+          <div class="line">
+            <div class="context"><span>На совещании</span><button type="button" class="listen" hidden><svg class="icon" aria-hidden="true"><use href="#audio"/></svg><span>Послушать</span></button></div>
+            <h2>«Вы совершенно<br><em>бездарны!»</em></h2>
+            <div aria-live="polite" class="reaction">
+              <p>Начальник кричит уже полчаса. Мне обидно, но&nbsp;рука с&nbsp;чашкой не&nbsp;дрожит. Я&nbsp;могу ответить</p>
+              <blockquote>«Обсудим отчёт, когда вы перестанете кричать»</blockquote>
+            </div>
+            <div class="switches">
+              <div class="film-compare" role="group" aria-label="Сравнить реакцию">
+                <button type="button" class="film-frame" data-comparison="open" aria-pressed="false">
+                  <img src="assets/before.webp" alt=""><span>Без булавки</span>
+                </button>
+                <button type="button" class="film-frame" data-comparison="closed" aria-pressed="true">
+                  <img src="assets/meeting.webp" alt=""><span>С булавкой</span>
+                </button>
+              </div>
+              <a class="link" href="#evening">Вечером дома</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article id="evening" class="shot">
+        <div class="mobile-shot kitchen" aria-hidden="true">
+          <img src="assets/after.webp" alt="">
+          <img class="composed" src="assets/dinner.webp" alt="">
+          <div class="film-light"></div>
+        </div>
+        <div class="wrap">
+          <div class="line">
+            <div class="context"><span>Вечером дома</span><button type="button" class="listen" hidden><svg class="icon" aria-hidden="true"><use href="#audio"/></svg><span>Послушать</span></button></div>
+            <h2>«Я так по&nbsp;тебе<br><em>скучал»</em></h2>
+            <div aria-live="polite" class="reaction">
+              <p>Муж вернулся из&nbsp;командировки. Я&nbsp;ждала этих слов целый месяц, а&nbsp;теперь просто киваю и&nbsp;пью кофе</p>
+              <blockquote>Булавка всё ещё застёгнута. Добрые слова тоже трогают меньше</blockquote>
+            </div>
+            <div class="switches">
+              <div class="film-compare" role="group" aria-label="Сравнить реакцию">
+                <button type="button" class="film-frame" data-comparison="open" aria-pressed="false">
+                  <img src="assets/after.webp" alt=""><span>Без булавки</span>
+                </button>
+                <button type="button" class="film-frame" data-comparison="closed" aria-pressed="true">
+                  <img src="assets/dinner.webp" alt=""><span>С булавкой</span>
+                </button>
+              </div>
+              <a class="link" href="#moment">Попробовать самому</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="moment reaction-film" id="moment" aria-label="Интерактивная защита проекта">
+      <div class="wrap reaction-heading">
+        <h2>Когда расстегнуть<br><em>булавку?</em></h2>
+        <p>На защите проекта вы не знаете, что скажет жюри. Выберите положение замка перед каждой репликой и посмотрите, как меняется реакция героини. Это интерактивная симуляция придуманного действия булавки</p>
+      </div>
+      <div class="wrap reaction-stage">
+        <div class="reaction-visual material-surface">
+        <div class="optical-tools" hidden>
+          <button type="button" class="outline" id="optical-toggle" aria-pressed="false">Сравнить эту реплику</button>
+          <p id="optical-hint" hidden>Передвиньте границу на фото — это сравнение, оно не меняет ваш выбор</p>
+        </div>
+        <figure class="reaction-image" aria-label="Реакция героини на реплику">
+          <img class="reaction-shot" data-frame="0" aria-hidden="true" src="assets/reaction-0.webp" alt="Героиня на защите проекта с напряжённым выражением лица">
+          <img class="reaction-shot current" data-frame="1" src="assets/reaction-1.webp" alt="Героиня внимательно смотрит на жюри">
+          <img class="reaction-shot" data-frame="2" aria-hidden="true" src="assets/reaction-2.webp" alt="Героиня искренне радуется хорошей новости">
+          <img class="reaction-shot" data-frame="3" aria-hidden="true" src="assets/reaction-3.webp" alt="Героиня сдержанно принимает хорошую новость">
+          <div class="glass-reaction" aria-hidden="true"></div>
+          <div class="optical-comparison" hidden>
+            <img class="optical-full" alt="">
+            <img class="optical-soft" alt="">
+            <span class="optical-seam" aria-hidden="true"></span>
+            <span class="optical-label optical-left">С булавкой</span><span class="optical-label optical-right">Без булавки</span>
+            <input id="optical-range" type="range" min="0" max="100" value="50" aria-label="Сравнить реакции: слева с булавкой, справа без булавки" aria-valuetext="Обе реакции" aria-describedby="optical-hint">
+          </div>
+          <figcaption id="reaction-caption">До первой реплики</figcaption>
+        </figure>
+        <ol class="reaction-progress" aria-label="История ваших реакций">
+          <li class="active"><img src="assets/reaction-1.webp" alt=""><span>До разговора</span></li>
+          <li><img hidden alt=""><span>Замечание<strong hidden></strong></span></li>
+          <li><img hidden alt=""><span>Хорошая новость<strong hidden></strong></span></li>
+        </ol>
+        </div>
+        <div class="reaction-script">
+          <div class="experiment-copy" aria-live="polite" aria-atomic="true">
+            <h3>Жюри готово<br>дать обратную связь</h3>
+            <p>Выберите положение замка до того, как прозвучит замечание</p>
+          </div>
+          <div class="reaction-latch">
+            <button id="trial-lock" class="reaction-pin-control" type="button" aria-pressed="false">
+              <span class="thread-pin" aria-hidden="true"><img src="assets/open.webp" alt=""><canvas width="1020" height="552" hidden></canvas><i class="spark"></i></span>
+              <span><strong id="trial-status">Замок открыт</strong><span id="trial-action">Застегнуть</span></span>
+            </button>
+            <p id="decision" class="decision" aria-live="polite">Без булавки первая реакция будет обычной</p>
+          </div>
+          <div class="reaction-actions">
+            <button class="primary" type="button" id="trial-next">Начать разговор</button>
+            <button class="link" type="button" id="replay" hidden>Пройти ещё раз</button>
+            <a class="link" href="#wear" id="trial-finish" hidden>Как носить</a>
+            <a class="link" href="#wear" id="trial-skip">Пропустить пробу</a>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="wrap">Если застегнуть булавку перед разбором, замечание ранит меньше. Если оставить до конца защиты, даже хорошая оценка обрадует слабее</p></noscript>
+    </section>
+
+    <section id="wear" class="wear">
+      <div class="grid wrap">
+        <div class="wear-copy">
+          <h2>На виду<br>или <em>с&nbsp;изнанки</em></h2>
+          <p>Приколите булавку к лацкану или спрячьте под подкладкой. Способ крепления не меняет её действие</p>
+          <div class="dressing" aria-live="polite">
+            <h3>На лацкане</h3>
+            <p>Замок легко открыть одной рукой во&nbsp;время беседы. Прежде чем приколоть, проверьте, не&nbsp;останется&nbsp;ли след от&nbsp;иглы</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="outline" id="turn" aria-controls="wear-fabric" aria-pressed="false">Показать изнанку</button>
+            <a class="link" href="#device">Булавка в 3D</a>
+          </div>
+        </div>
+        <figure class="fabric-print material-surface">
+          <button class="cloth" id="wear-fabric" type="button" aria-label="Отогнуть ткань и показать изнанку" aria-pressed="false">
+            <span class="side lining"><img src="assets/wear.webp" alt=""></span>
+            <span class="side wool"><img src="assets/wear.webp" alt=""></span>
+            <canvas class="fabric-curl" aria-hidden="true"></canvas>
+            <span class="cloth-handle" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <figcaption class="fabric-caption"><span id="fabric-label">Лицевая сторона</span><span class="fabric-gesture">Потяните за край ткани</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap atlas-wrap">
+        <section class="pin-atlas" aria-labelledby="atlas-title" data-separated="false">
+          <div class="atlas-heading">
+            <h3 id="atlas-title">Устройство <em>застёжки</em></h3>
+            <p>Пружина удерживает иглу в замке. Пока замок закрыт, булавка действует</p>
+          </div>
+          <button type="button" class="atlas-object" id="atlas-object" aria-pressed="false" aria-label="Рассмотреть устройство застёжки" aria-describedby="atlas-instruction">
+            <span class="atlas-size" aria-hidden="true"><span>40 мм</span></span>
+            <img class="atlas-wire" src="assets/atlas-wire.webp" alt="">
+            <img class="atlas-clasp" src="assets/atlas-clasp.webp" alt="">
+            <span class="atlas-part atlas-spring">Пружина</span><span class="atlas-part atlas-lock">Замок</span>
+          </button>
+          <div class="atlas-foot">
+            <p id="atlas-instruction">Матовый титан. Сдвиньте замок на схеме, чтобы увидеть, как он закрывает остриё</p>
+            <button type="button" class="atlas-toggle" id="atlas-toggle" aria-pressed="false" aria-controls="atlas-object">Рассмотреть детали <span aria-hidden="true">+</span></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="answers" id="answers">
+      <div class="wrap grid">
+        <div class="questions">
+          <h2>Что важно знать<br><em>перед встречей</em></h2>
+          <p>Булавка не меняет поведение собеседника и не позволяет выбирать отдельные эмоции</p>
+          <div class="qa-list">
+            <details data-image="faq-0" open>
+              <summary>Можно смягчить только критику?</summary>
+              <p>Нет, у замка два положения. Когда близкий делится важным, он может принять ваше спокойствие за&nbsp;равнодушие. Для такого разговора лучше снять булавку заранее</p>
+              <img class="qa-photo" src="assets/faq-0.webp" alt="Две подруги разговаривают за столом" loading="lazy" decoding="async">
+            </details>
+            <details data-image="faq-1">
+              <summary>А если на меня продолжают кричать?</summary>
+              <p>С&nbsp;булавкой можно спокойнее возразить и&nbsp;уйти. Она не&nbsp;меняет поведение другого человека. При угрозе оставьте её в&nbsp;футляре, чтобы не&nbsp;ослаблять чувство опасности</p>
+              <img class="qa-photo" src="assets/faq-1.webp" alt="Девушка выходит из переговорной" loading="lazy" decoding="async">
+            </details>
+            <details data-image="faq-2">
+              <summary>Нужно ли снимать сразу после встречи?</summary>
+              <p>Решать вам. Если хотите снова чувствовать всё в&nbsp;полную силу, откройте замок до&nbsp;следующей реплики. Упущенную первую реакцию вернуть нельзя</p>
+              <img class="qa-photo" src="assets/faq-2.webp" alt="Руки расстёгивают булавку на подкладке" loading="lazy" decoding="async">
+            </details>
+            <details data-image="faq-3">
+              <summary>А если я слышу чужой разговор?</summary>
+              <p>Булавка действует только на&nbsp;слова, обращённые к&nbsp;вам. Чужой разговор, музыка и&nbsp;уличный шум звучат как обычно</p>
+              <img class="qa-photo" src="assets/faq-3.webp" alt="Девушка читает в поезде рядом с беседующими пассажирами" loading="lazy" decoding="async">
+            </details>
+            <details data-image="faq-4">
+              <summary>А если мне звонят или присылают сообщение?</summary>
+              <p>Живой звонок действует так же, как беседа лицом к лицу. На голосовые записи и текст булавка не действует</p>
+              <img class="qa-photo" src="assets/faq-4.webp" alt="Телефон во время живого звонка" loading="lazy" decoding="async">
+            </details>
+            <details data-image="faq-5">
+              <summary>Боится ли булавка воды?</summary>
+              <p>Матовый титан не&nbsp;боится случайных брызг. Снимайте булавку перед стиркой, не&nbsp;погружайте в&nbsp;воду. Вытрите насухо перед зарядкой</p>
+              <img class="qa-photo" src="assets/faq-5.webp" alt="Серебристая булавка на ткани рядом с каплями воды" loading="lazy" decoding="async">
+            </details>
+          </div>
+        </div>
+        <div class="memory material-surface" aria-hidden="true"><div class="memory-window">
+          <img class="current" src="assets/faq-0.webp" alt="" decoding="async" loading="lazy">
+          <img src="assets/faq-1.webp" alt="" decoding="async" loading="lazy">
+          <img src="assets/faq-2.webp" alt="" decoding="async" loading="lazy">
+          <img src="assets/faq-3.webp" alt="" decoding="async" loading="lazy">
+          <img src="assets/faq-4.webp" alt="" decoding="async" loading="lazy">
+          <img src="assets/faq-5.webp" alt="" decoding="async" loading="lazy">
+        </div></div>
+      </div>
+    </section>
+
+    <section class="set" id="case">
+      <div class="wrap grid">
+        <div class="set-copy">
+          <h2>Булавка<br><em>и её комплект</em></h2>
+          <p id="pack-copy" aria-live="polite">Откройте коробку: внутри зарядный футляр, булавка и&nbsp;конверт с&nbsp;паспортом. Футляр восстанавливает действие булавки от дневного света</p>
+          <div class="pack-tabs" role="group" aria-label="Распаковка">
+            <button class="pack-tab" data-pack="0" aria-pressed="true">Коробка</button>
+            <button class="pack-tab" data-pack="1" aria-pressed="false">Внутри коробки</button>
+            <button class="pack-tab" data-pack="2" aria-pressed="false">Открытый футляр</button>
+            <button class="pack-tab" data-pack="3" aria-pressed="false">Булавка</button>
+          </div>
+          <div class="actions"><button class="primary" id="unbox" type="button">Снять крышку</button><button class="link" id="pack-return" type="button" disabled>Собрать комплект</button><a class="link" id="pack-paper-link" href="#papers">Достать паспорт</a></div>
+        </div>
+        <div class="case-spot pack-stage" data-stage="0">
+          <button class="pack-object" id="inside" type="button" aria-label="Снять крышку коробки">
+            <img id="pack-poster" src="assets/package-closed.webp" alt="Подарочная коробка TEMPER с лентой и тиснением">
+            <canvas id="pack-motion" width="640" height="560" aria-hidden="true" hidden></canvas>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="charge" id="charge">
+      <div class="wrap charge-inner">
+        <div class="charge-heading charge-intro">
+          <h2>Свет вместо<br><em>батарейки</em></h2>
+          <p>Внутри футляра — светонакопительный минерал. Он собирает дневной свет и возвращает булавке её действие при контакте с металлом</p>
+        </div>
+        <figure class="mineral-hero mineral-comparison">
+          <figcaption><strong>Минеральная контактная пластина</strong><span>При дневном свете она светлеет. Передавая запас булавке — темнеет</span></figcaption>
+          <div class="mineral-pair">
+            <div class="mineral-state illuminated">
+              <img src="assets/atlas-mineral-light.webp" alt="Светлая голубая минеральная контактная пластина футляра">
+              <p><span class="mineral-dot"></span>Пластина со светом</p>
+            </div>
+            <div class="mineral-state depleted">
+              <img src="assets/atlas-mineral-dark.webp" alt="Та же контактная пластина без запаса света, тёмно-синяя">
+              <p><span class="mineral-dot"></span>Свет передан булавке</p>
+            </div>
+          </div>
+        </figure>
+        <div class="charge-visual charge-cinema">
+          <div class="charge-playfield">
+          <button class="charger" id="charge-object" type="button" aria-label="Положить булавку в футляр"><span class="charge-ambient"></span>
+            <img class="charge-shot" src="assets/charge-empty.webp" alt="Открытый футляр с минеральной пластиной и индикатором на передней кромке">
+            <img class="charge-shot" src="assets/charge-0.webp" alt="" hidden>
+            <img class="charge-shot" src="assets/charge-1.webp" alt="" hidden>
+            <img class="charge-shot" src="assets/charge-2.webp" alt="" hidden>
+            <img class="charge-shot" src="assets/charge-3.webp" alt="" hidden>
+            <img class="charge-shot" src="assets/charge-spent.webp" alt="Потемневший минерал без запаса света" hidden>
+            <img class="charge-restore" src="assets/charge-empty.webp" alt="" hidden>
+            <span class="charge-halo" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="charge-token" aria-label="Переместить булавку на пластину"><img src="assets/package-pin.webp" alt=""></button>
+          </div>
+          <div class="charge-narrative">
+            <h3 id="charge-title">Положите булавку в футляр</h3>
+            <p id="charge-description">Перетащите булавку на светящуюся пластину или нажмите кнопку. Три деления на кромке показывают заряд булавки</p>
+            <div class="charge-controls"><div class="charge-meter"><div class="charge-status" aria-live="polite"><span id="charge-label">Футляр готов · запас света</span><span id="charge-value">100%</span></div><div class="charge-track" role="progressbar" aria-label="Запас света футляра" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div></div>
+            <button class="outline" type="button" id="charge-button">Положить в футляр</button></div>
+            <p class="charge-demo-note">Ускоренная демонстрация зарядки</p>
+          </div>
+        </div>
+        <div class="charge-instructions">
+          <article><strong>12 ч</strong><h3>Действие булавки</h3><p>Если заряд иссякнет, булавка перестанет действовать</p></article>
+          <article><strong>45 мин</strong><h3>Восстановление</h3><p>Уложите сухую булавку на пластину. Три световых деления на кромке покажут полный заряд</p></article>
+          <article><strong>2 ч</strong><h3>Запас света</h3><p>Оставьте открытый пустой футляр у окна. Пластина темнеет, отдавая свет булавке. У окна она снова становится светлой</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="letters" id="papers">
+      <div class="wrap grid">
+        <button class="envelope" aria-label="Достать паспорт" type="button" aria-expanded="false">
+          <span class="paper-print" aria-hidden="true"><img src="assets/wear.webp" alt=""></span>
+          <span class="sleeve">
+            <span class="flap"></span>
+            <span class="paper back"><img src="assets/leaf2.webp" alt=""></span>
+            <span class="paper face"><img src="assets/leaf1.webp" alt="Паспорт булавки"></span>
+            <span class="tracing"></span>
+            <span class="seal"><svg aria-hidden="true"><use href="#temper-logo"/></svg></span>
+          </span>
+        </button>
+        <div class="note">
+          <h2>Паспорт<br><em>булавки</em></h2>
+          <p>В паспорте — материал, зарядка, срок работы, правила ношения и&nbsp;ухода</p>
+          <div class="actions">
+            <button type="button" class="outline" id="unseal" aria-expanded="false">Достать паспорт</button>
+            <a class="link save" href="assets/Passport.pdf" download="TEMPER.pdf">Скачать PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gift-design" class="gift-design">
+      <div class="wrap">
+        <div class="gift-heading"><h2>В <em>подарок</em></h2><p>В мире TEMPER коробка с лентой и открытка с вашей подписью входят в стоимость. Здесь можно примерить оформление подарка без оплаты</p></div>
+        <div class="gift-editorial">
+          <figure class="gift-photograph material-surface"><img src="assets/gift-editorial.webp" alt="Художественная визуализация подарочного комплекта: коробка, футляр, бумага с тиснением и полупрозрачный конверт"></figure>
+          <div class="gift-compose">
+            <div class="gift-postcard"><span class="postcard-impression" aria-hidden="true"><svg class="postcard-mark"><use href="#temper-logo"/></svg></span><span id="gift-note-preview">Для тебя</span></div>
+            <label for="gift-note">Подпись на открытке</label>
+            <textarea id="gift-note" maxlength="160" rows="2" placeholder="Напишите несколько слов"></textarea>
+            <button class="primary" type="button" data-modal="basket" data-gift-start>Купить в подарок</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="order">
+      <canvas class="light" data-field="last" aria-hidden="true"></canvas>
+      <div class="wrap grid">
+        <div class="buy-copy">
+          <div class="offer-intro">
+            <h2>Булавка<br><em>«TEMPER»</em></h2>
+            <p>Чтобы услышать каждое слово и&nbsp;ответить спокойно</p>
+          </div>
+          <div class="offer-detail">
+            <div class="offer-price"><span class="price">17&#8239;700&nbsp;₽</span><span class="offer-caption">Предполагаемая цена</span></div>
+            <p class="included">Титановая булавка, светонакопительный футляр, паспорт</p>
+            <p class="order-terms">TEMPER — концепт, физическое изделие не продаётся. На сайте — демонстрационный заказ с бесплатной 3D-моделью и паспортом, без оплаты и доставки</p>
+            <div class="offer-line">
+              <button class="primary" data-modal="basket" type="button">Купить</button>
+              <a class="gift-entry link" href="#gift-design">Упаковать в подарок</a>
+            </div>
+          </div>
+        </div>
+        <div class="arrangement">
+          <img class="order-pin" src="assets/order-set.webp" alt="Булавка TEMPER в открытом футляре, подарочная коробка и конверт">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <canvas class="light" data-field="footer" aria-hidden="true"></canvas>
+    <div class="wrap footer-body">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#start"><span class="footer-emblem"><svg class="temper-mark" aria-hidden="true"><use href="#temper-logo"/></svg><span class="emblem-reflection" aria-hidden="true"></span></span><span>TEMPER</span></a>
+        <p>Булавка для разговоров, в которых хочется сохранить спокойствие</p>
+      </div>
+      <nav class="footer-navigation" aria-label="Навигация в подвале">
+        <div class="footer-column"><h3>Булавка</h3>
+          <a href="#device">Рассмотреть в 3D</a>
+          <a href="#wear">Как носить</a>
+          <a href="#moment">Попробовать действие</a>
+        </div>
+        <div class="footer-column"><h3>Комплект</h3>
+          <a href="#case">Распаковка</a>
+          <a href="#charge">Зарядка и уход</a>
+          <a href="#gift-design">В подарок</a>
+        </div>
+        <div class="footer-column"><h3>Информация</h3>
+          <a href="#answers">Частые вопросы</a>
+          <a class="save" href="assets/Passport.pdf" download="TEMPER.pdf">Паспорт булавки (PDF)</a>
+          <a href="#order">Условия заказа</a>
+        </div>
+      </nav>
+      <div class="footer-end">
+        <a class="link" href="#start">К началу</a>
+        <a class="outline" href="#order">Купить</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="basket" aria-labelledby="basket-title">
+    <div class="cart-body">
+      <button class="round dismiss" aria-label="Закрыть заказ"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <div id="confirm">
+        <h2 id="basket-title">Демонстрационный <em>заказ</em></h2>
+        <div class="line-item">
+          <img src="assets/case-open.webp" alt="">
+          <div>«TEMPER»<br>Булавка в&nbsp;футляре</div>
+          <div class="cart-concept-price"><span>Цена артефакта</span><strong>17&#8239;700&nbsp;₽</strong></div>
+        </div>
+        <form id="checkout" method="dialog" autocomplete="off">
+          <label class="gift-check"><input type="checkbox" id="gift"> Подарочная упаковка и открытка <span>Включены в стоимость</span></label>
+          <div id="gift-fields" hidden>
+            <div class="gift-preview"><img class="gift-box-render" src="assets/package-closed.webp" alt="Подарочная коробка с лентой"><div class="gift-card"><svg class="gift-mark" aria-hidden="true"><use href="#temper-logo"/></svg><span id="card-preview">Для тебя</span></div></div>
+            <label for="message">Подпись на открытке</label><textarea id="message" maxlength="160" placeholder="Напишите несколько слов" rows="3"></textarea>
+          </div>
+          <p class="demo-order">Это демонстрация без оплаты и отправки данных. Поля можно оставить пустыми или заполнить вымышленными сведениями</p>
+          <details class="details-recipient"><summary>Указать получателя (необязательно)</summary>
+          <div class="checkout-fields">
+            <label>Имя и фамилия<input name="name" autocomplete="off" placeholder="Анна Иванова"></label>
+            <label>Электронная почта<input name="email" autocomplete="off" type="email" placeholder="name@example.com"></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="off" placeholder="+7 900 000 00 00"></label>
+            <label>Город<input name="city" autocomplete="off" placeholder="Москва"></label>
+            <label class="wide">Адрес доставки<input name="address" autocomplete="off" placeholder="Улица, дом, квартира"></label>
+          </div></details>
+          <div class="demo-order">После подтверждения можно скачать 3D-модель и паспорт</div>
+          <div class="cart-total"><span>К оплате на сайте</span><strong>0 ₽</strong></div>
+          <div class="actions">
+            <button class="primary" id="accept" type="submit">Получить цифровой комплект</button>
+            <button type="button" class="dismiss link">Отказаться</button>
+          </div>
+        </form>
+      </div>
+      <div id="receipt" hidden>
+        <h2 id="ready-title" tabindex="-1">Комплект <em>готов</em></h2>
+        <img src="assets/closed.webp" alt="">
+        <p>Демонстрационное оформление завершено. Скачайте модель булавки и&nbsp;паспорт. Данные не сохранены, деньги не списаны</p>
+        <div class="actions">
+          <a class="primary bundle" href="assets/TEMPER.zip" download="TEMPER.zip">Скачать комплект</a>
+          <button class="dismiss link" type="button">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="reader" aria-label="Паспорт булавки">
+    <div class="reader-body">
+      <div class="toolbar">
+        <div class="pages" aria-label="Страницы паспорта">
+          <button type="button" aria-pressed="true" data-page="1">Булавка</button>
+          <button type="button" aria-pressed="false" data-page="2">Памятка</button>
+        </div>
+        <button type="button" class="dismiss round" aria-label="Закрыть паспорт"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="preview">
+        <img src="assets/leaf1.webp" alt="">
+        <div class="page-copy">
+          <h3>Паспорт <em>булавки</em></h3>
+          <img src="assets/closed.webp" alt="">
+          <strong>Английская булавка, 40 мм</strong>
+          <p>Матовый титан, пружинный замок</p>
+          <p>Пока булавка застёгнута на одежде, первая реакция на обращённые к вам слова слабее. Вы по-прежнему слышите голос и понимаете смысл сказанного</p>
+          <p>До 12 часов от заряда. Минеральная пластина футляра восстанавливает заряд за 45 минут. Три деления показывают готовность</p>
+        </div>
+        <img src="assets/leaf2.webp" alt="" hidden>
+        <div class="page-copy advice" hidden>
+          <h3>Как носить</h3>
+          <strong>Перед разговором</strong>
+          <p>Приколите булавку к подкладке и закройте замок до щелчка. На виду и с изнанки она действует одинаково</p>
+          <strong>Во время разговора</strong>
+          <p>Булавка действует только на живую речь, включая живой телефонный разговор. Записанный голос и текст не меняются</p>
+          <strong>Когда лучше снять</strong>
+          <p>Откройте замок до слов, которые хотите почувствовать в полной мере. Булавка ослабляет и обиду, и радость. Если вам угрожают, она не защитит от опасности</p>
+          <strong>После разговора</strong>
+          <p>Обычная реакция вернётся со следующей фразой. Первое чувство от уже сказанного вернуть нельзя</p>
+          <strong>Уход</strong>
+          <p>Снимите перед стиркой. Вытрите насухо перед зарядкой. Положите в футляр на 45 минут. Если пластина потемнела, оставьте открытый пустой футляр у окна на 2 часа</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="primary save" href="assets/Passport.pdf" download="TEMPER.pdf">Скачать PDF</a>
+        <button type="button" class="dismiss link">Закрыть</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="main.js"></script>
+  <script src="current.js"></script>
+  <script src="experience.js"></script>
+  <script src="pin.js"></script>
+</body>
+</html>

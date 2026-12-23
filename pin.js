@@ -9,9 +9,17 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let value = 0, target = 0, motion, draw = () => {}
 const clamp = (n,lo,hi) => Math.min(hi,Math.max(lo,n))
 
-// Поворот остаётся прямым манипулированием даже в покадровом режиме
+// Поворот доступен только при настоящем WebGL-просмотре
 const revolve=document.getElementById('revolve')
 let manual=0,sceneAngle=0,rotateFrame=0,manualWeight=1
+const inspection=document.getElementById('inspection-copy')
+const inspectionState=document.getElementById('inspection-state')
+function updateInspection(){
+  const closed=target===0
+  inspectionState.textContent=closed?'Застёгнута · действует':'Расстёгнута · не действует'
+  inspection.textContent=closed?'Голос слышно как обычно. Первая эмоциональная реакция слабее.':'Голос слышно как обычно. Эмоции возвращаются к обычной силе.'
+  toggle.setAttribute('aria-pressed',String(closed))
+}
 const turnForScene=()=>manualWeight===1?manual:((((manual+180)%360+360)%360)-180)*manualWeight
 function stopSpin() { cancelAnimationFrame(rotateFrame);rotateFrame=0 }
 function rotateOnce() {
@@ -39,10 +47,11 @@ reset.addEventListener('click',resetRotation)
 
 
 function operate(external=false) {
-  resetRotation()
+  stopSpin()
   target=1-target
   if(external!==true) document.dispatchEvent(new CustomEvent("pin-model",{detail:!target}))
   stage.classList.toggle('open',target===1)
+  updateInspection()
   toggle.querySelector('span').textContent=target?'Застегнуть':'Расстегнуть'
   toggle.querySelector('use').setAttribute('href',target?'#pin-logo':'#unlock')
   cancelAnimationFrame(motion)
@@ -166,10 +175,10 @@ void main() {
     float dots=noise(pp*axis*56.1+vec3(13.71));
     float form=noise(pp*vec3(2.5,2.6,2.81));
     float fine=hash(floor(pp*89.4))-.5;
-    float br=wire?.419:(part==2?.75:.608);
+    float br=wire?.38:(part==2?.65:.52);
     vec3 irregular=vec3(hair,dots,form*.41+fine);
-    float textureStrength=wire?.021:.081;
-    vec3 n=normalize(vN+irregular*textureStrength+vec3(form)*.018);
+    float textureStrength=wire?.012:.020;
+    vec3 n=normalize(vN+irregular*textureStrength+vec3(form)*.008);
     vec3 V=normalize(vec3(0.,0.,168.)-vP);
     vec3 r=reflect(-V,n);
     float f=pow(clamp(1.-dot(n,V),0.,1.),4.);
@@ -181,7 +190,7 @@ void main() {
     vec3 metal=vec3(.71,.775,.90);
     vec3 rgb=environment(r,br+(wire?.06:.21)*hair)*mix(metal,vec3(.97,.98,1.),f);
     rgb+=vec3(.018,.021,.029);
-    rgb*=interior*(1.+(fine*.46+dots*.21+hair*.12)*(wire?.28:1.));
+    rgb*=interior*(1.+(fine*.08+dots*.06+hair*.04)*(wire?.40:.70));
     rgb=mix(rgb,vec3(.058,.064,.071),f*.27);
     rgb*=.94;
     rgb=(rgb*(2.51*rgb+.03))/(rgb*(2.43*rgb+.59)+.14);
@@ -229,7 +238,7 @@ void main() {
     const ratio=canvas.width/canvas.height
     setPose(value)
     const open=clamp((value-.54)/.46,0,1)
-    const width=Math.max(55,ratio*(23+7*open))
+    const width=Math.max(57,ratio*(26+7*open))
     gl.uniformMatrix3fv(uni.turn,false,matrix(-23+(pitch+23)*manualWeight+turnForScene()+sceneAngle,yaw,angle))
     gl.uniform3f(uni.center,0,3.8*open,0)
     gl.uniform2f(uni.size,width,width/ratio)
@@ -243,7 +252,7 @@ void main() {
   }
   draw=paint
   function resize() {
-    const density=Math.min(window.devicePixelRatio || 1,2)
+    const density=Math.min(3,Math.max(1.5,window.devicePixelRatio || 1))
     canvas.width=Math.max(1,Math.round(canvas.clientWidth*density))
     canvas.height=Math.max(1,Math.round(canvas.clientHeight*density))
     gl.viewport(0,0,canvas.width,canvas.height)
@@ -251,7 +260,7 @@ void main() {
   }
   function initialPose() {resetRotation();pitch=-23; yaw=4; angle=17; paint()}
   function spin(dx,dy) {
-    stopSpin();manual+=dx; pitch+=dy
+    stopSpin();manual+=dx; pitch=clamp(pitch+dy,-80,80)
     paint()
   }
   let drag
@@ -270,7 +279,6 @@ void main() {
     drag.x=e.clientX;drag.y=e.clientY
   })
   canvas.addEventListener('pointerup',()=>{
-    if(drag && !drag.moved) operate()
     drag=null
   })
   canvas.addEventListener('lostpointercapture',()=>drag=null)
@@ -285,102 +293,54 @@ void main() {
   reset.addEventListener('click',initialPose)
   canvas.addEventListener('webglcontextlost',staticView)
   canvas.hidden=false
+  revolve.hidden=false
   reset.hidden=false
+  stage.dataset.renderer="webgl"
   resize()
   if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas)
   else window.addEventListener('resize',resize)
   stage.classList.add('ready')
 }
-// Запасной вариант. 25 фаз того же движения, отрендеренные из Safety-Pin.blend
+// Запасной вариант. Два чётких исходных состояния без растрового увеличения
 function staticView() {
   draw=()=>{}
+  stage.dataset.renderer='poster'
   stage.classList.remove('ready')
-  reset.hidden=false
+  reset.hidden=true
+  revolve.hidden=true
   canvas.hidden=true
-  const frames=document.getElementById('animation')
-  const context=frames.getContext('2d')
-  if(!context) {revolve.hidden=true;return}
-  const atlas=new Image()
-  const strips=[
-    ['assets/turn-0-0.webp','assets/turn-0-1.webp','assets/turn-0-2.webp','assets/turn-0-3.webp'],
-    ['assets/turn-1-0.webp','assets/turn-1-1.webp','assets/turn-1-2.webp','assets/turn-1-3.webp']
-  ]
-  const cache=[[],[]]
-  function loadRow(row) {
-    if(cache[row].length)return
-    for(const src of strips[row]){
-      const pic=new Image()
-      pic.onload=()=>draw()
-      pic.src=src
-      cache[row].push(pic)
-    }
-  }
-  const w=frames.width,h=frames.height
-  let previous=''
-  draw=()=>{
-    let n=clamp(Math.round(value*24),0,24),cols=5,sw=w,sh=h,image=atlas
-    const row=value>.98?1:0
-    const index=(Math.round((turnForScene()+sceneAngle)/9)%40+40)%40
-    loadRow(target)
-    let key='angle'+n
-    if(index && (n===0||n===24)){
-      const strip=cache[row][Math.floor(index/10)]
-      if(strip?.naturalWidth){
-        image=strip;cols=2;sw=952;sh=516;n=index%10
-        key='roll'+row+'-'+index
-      }
-    }
-    if(!image.naturalWidth || previous===key)return
-    previous=key
-    context.clearRect(0,0,w,h)
-    context.drawImage(image,n%cols*sw,Math.floor(n/cols)*sh,sw,sh,0,0,w,h)
-    frames.hidden=false
-    stage.classList.add('ready')
-  }
-  let drag
-  frames.addEventListener('pointerdown',e=>{
-    if(e.button!==0)return
-    stopSpin()
-    drag={x:e.clientX,from:manual,moved:false}
-    frames.setPointerCapture(e.pointerId)
-  })
-  frames.addEventListener('pointermove',e=>{
-    if(!drag)return
-    const dx=e.clientX-drag.x
-    if(!drag.moved && Math.abs(dx)<4)return
-    drag.moved=true
-    manual=drag.from+420*dx/frames.clientWidth
-    draw()
-  })
-  frames.addEventListener('pointerup',()=>{if(drag&&!drag.moved)operate();drag=null})
-  frames.addEventListener('lostpointercapture',()=>drag=null)
-  frames.setAttribute('tabindex','0')
-  frames.removeAttribute('aria-hidden')
-  frames.setAttribute('aria-label',canvas.getAttribute('aria-label'))
-  frames.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowUp')manual+=9
-    else if(e.key==='ArrowLeft'||e.key==='ArrowDown')manual-=9
-    else if(e.key==='Escape')resetRotation()
-    else if(e.key==='Enter'||e.key===' '){if(!e.repeat)operate()}
-    else return
-    e.preventDefault();draw()
-  })
-  atlas.onload=()=>draw()
-  atlas.src='assets/sequence.webp'
-  loadRow(0)
+  document.getElementById('animation').hidden=true
 }
-
+async function localModel(){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    script.src='assets/pin-local.js'
+    script.onload=()=>{
+      try{
+        const raw=atob(window.TEMPER_LOCAL_GLB)
+        delete window.TEMPER_LOCAL_GLB
+        script.remove()
+        const bytes=new Uint8Array(raw.length)
+        for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+        resolve(bytes)
+      }catch(e){reject(e)}
+    }
+    script.onerror=reject
+    document.head.append(script)
+  })
+}
 async function loadPin() {
   try {
     if (!canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true})) {
       staticView()
       return
     }
-    const response=await fetch('assets/pin.glb')
-    if(!response.ok) throw Error('GLB')
-    viewer(new Uint8Array(await response.arrayBuffer()))
+    let bytes
+    if(location.protocol==='file:') bytes=await localModel()
+    else {const response=await fetch('assets/pin.glb');if(!response.ok)throw Error('GLB');bytes=new Uint8Array(await response.arrayBuffer())}
+    viewer(bytes)
   } catch (error) {
-    console.warn('Открываю отрендерированную анимацию.',error.message)
+    console.warn('Открываю статические рендеры.',error.message)
     staticView()
   }
 }

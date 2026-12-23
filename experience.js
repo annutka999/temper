@@ -40,10 +40,13 @@ const iris=$('.plates'), cover=$('.macro-still'), reflection=$('.macro .spark')
 const irisCtx=iris.getContext('2d')
 const focusPoints=[[0.40852, 0.40485], [0.40888, 0.40516], [0.40993, 0.40607], [0.41161, 0.40755], [0.41387, 0.40957], [0.41664, 0.4121], [0.41985, 0.41511], [0.42343, 0.41859], [0.42733, 0.42249], [0.43146, 0.42679], [0.43576, 0.43146], [0.44017, 0.43645], [0.44462, 0.44174], [0.44906, 0.44728], [0.45344, 0.45303], [0.45772, 0.45894], [0.46184, 0.46498], [0.46578, 0.47109], [0.46952, 0.47723], [0.47302, 0.48335], [0.47627, 0.48941], [0.47926, 0.49535], [0.48198, 0.50115], [0.48444, 0.50674], [0.48664, 0.5121], [0.48858, 0.51718], [0.49028, 0.52194], [0.49174, 0.52634], [0.49299, 0.53035], [0.49404, 0.53394], [0.49489, 0.53707], [0.49557, 0.5397], [0.49609, 0.54181], [0.49646, 0.54336], [0.49668, 0.54431], [0.49675, 0.54464]]
 const plates=[]
-let motionId=0,phase=0,painted=-1
+let motionId=0,phase=0,painted=-1,platesReady=false
 nextTo(macro,()=>{
-  if (!reducedMotion.matches) lensFrames.forEach(name=>plates.push(sprite(name)))
-  sprite('assets/needle.webp')
+  if (!reducedMotion.matches) {
+    const loads=lensFrames.map(name=>{const im=new Image();plates.push(im);return decode(im,name)})
+    Promise.all(loads).then(()=>{platesReady=true},()=>{})
+  }
+  const still=new Image();decode(still,'assets/needle.webp').catch(()=>{})
 })
 function aim(p) {
   phase=p
@@ -51,7 +54,7 @@ function aim(p) {
   if(i===painted) return
   painted=i
   const film=plates[Math.floor(i/6)]
-  if(!film?.naturalWidth || !irisCtx || p===0 || p===1) {
+  if(!platesReady || !film?.naturalWidth || !irisCtx || p===0 || p===1) {
     cover.src=p>.5?'assets/needle.webp':'assets/latch.webp'
     cover.hidden=false
     iris.hidden=true
@@ -71,7 +74,7 @@ function runMacro(to) {
   cancelAnimationFrame(motionId)
   const start=performance.now(),from=phase
   const bounds=macro.getBoundingClientRect()
-  const animate=!reducedMotion.matches && bounds.bottom>0 && bounds.top<innerHeight
+  const animate=platesReady&&!reducedMotion.matches && bounds.bottom>0 && bounds.top<innerHeight
   const duration=animate ? Math.abs(to-from)*1240 : 0
   function move(now) {
     const t=duration?clampTo((now-start)/duration,0,1):1
@@ -119,6 +122,7 @@ function changeLock(closed,origin) {
   $('.law + p').innerHTML=closed?'И&nbsp;упрёк, и&nbsp;признание в&nbsp;любви тронут вас меньше. Выбрать что-то одно нельзя':'Чтобы снова смягчить первую реакцию, застегните булавку до&nbsp;того, как собеседник продолжит'
   runMacro(closed?0:1)
   document.dispatchEvent(new CustomEvent('pin-state',{detail:closed}))
+  document.dispatchEvent(new CustomEvent('temper-state',{detail:closed}))
 }
 document.addEventListener('pin-model',e=>{chosenLock=true;changeLock(e.detail,null)})
 lockButtons.forEach(b=>b.addEventListener('click',()=>changeLock(!fastened,b)))
@@ -178,8 +182,8 @@ const motion=trialPin.querySelector('canvas'), ctxTrial=motion.getContext('2d')
 const trialLock=$('#trial-lock'), trialNext=$('#trial-next'), resetTrial=$('#replay'), finishTrial=$('#trial-finish'), skipTrial=$('#trial-skip')
 const response=$('.experiment-copy'), remark=$('#decision'), photoFrames=$$('.reaction-shot')
 const initialQuestion=response.innerHTML
-let sequence,turn=0,trialClosed=false,prior=false,heardWithPin=false,trialPhase=1,traceId
-nextTo(lab,()=>{sequence=sprite('assets/sequence.webp')})
+let sequence,sequenceReady=false,turn=0,trialClosed=fastened,prior=false,heardWithPin=false,trialPhase=1,traceId
+nextTo(lab,()=>{sequence=new Image();decode(sequence,'assets/sequence.webp').then(()=>{sequenceReady=true},()=>{})})
 const remarks=[
   ['«Этот разворот <em>придётся переделать»</em>',
    'Замечание не обескуражило вас. Вы спокойно уточняете, что именно исправить',
@@ -191,7 +195,7 @@ const remarks=[
 function trialFrame(closed) {
   cancelAnimationFrame(traceId)
   const t0=performance.now(),from=trialPhase,to=closed?0:1
-  const duration=reducedMotion.matches||!sequence?.naturalWidth||!ctxTrial?0:Math.abs(to-from)*710
+  const duration=reducedMotion.matches||!sequenceReady||!ctxTrial?0:Math.abs(to-from)*710
   trialPin.classList.toggle('open',!closed)
   function step(now) {
     const t=duration?clampTo((now-t0)/duration,0,1):1
@@ -261,18 +265,18 @@ function updateTrialLock() {
   else if(turn===1) remark.textContent=trialClosed!==heardWithPin?
     'Первая реакция уже произошла. Новое положение замка изменит только следующую реплику':
     (trialClosed?'Замечание смягчилось. Если не открыть замок, хорошая новость тоже тронет меньше':'Вы почувствовали замечание как обычно. Перед следующей репликой ещё можно застегнуть булавку')
-  else remark.textContent='Разговор окончен. Новое положение замка не изменит уже пережитую реакцию'
+  // После завершения сохраняем итог двух уже случившихся реакций.
 }
-trialLock.addEventListener('click',()=>{trialClosed=!trialClosed;updateTrialLock()})
+trialLock.addEventListener('click',()=>changeLock(!fastened,trialLock))
 dragSurface(trialLock,()=>trialPhase,p=>{
   cancelAnimationFrame(traceId);trialPhase=p
-  if(!sequence?.naturalWidth||!ctxTrial)return
+  if(!sequenceReady||!ctxTrial)return
   const n=Math.round(p*24),w=motion.width,h=motion.height
   motion.hidden=false;stamp.hidden=true
   ctxTrial.clearRect(0,0,w,h)
   ctxTrial.drawImage(sequence,n%5*w,Math.floor(n/5)*h,w,h,0,0,w,h)
 },open=>{
-  trialClosed=!open;updateTrialLock()
+  changeLock(!open,trialLock)
 },-1,true)
 trialNext.addEventListener('click',()=>{
   if(turn>=2)return
@@ -299,7 +303,7 @@ trialNext.addEventListener('click',()=>{
   }
 })
 function clearTrial(focus=false){
-  turn=0;trialClosed=false;prior=false;heardWithPin=false
+  turn=0;trialClosed=fastened;prior=false;heardWithPin=false
   setOptical(false);opticalTools.hidden=true
   response.innerHTML=initialQuestion;setTrialStage(1)
   lab.dataset.reaction='waiting'
@@ -311,6 +315,41 @@ function clearTrial(focus=false){
 }
 resetTrial.addEventListener('click',()=>clearTrial(true))
 skipTrial.addEventListener('click',()=>clearTrial())
+document.addEventListener('temper-state',e=>{
+  trialClosed=e.detail
+  updateTrialLock()
+})
+updateTrialLock()
+
+// Возвращаем управление замком в каждой сцене, не заставляя идти назад.
+const claspDock=$('#clasp-dock')
+function syncDock(){
+  claspDock.setAttribute('aria-pressed',String(fastened))
+  claspDock.querySelector('img').src=fastened?'assets/closed.webp':'assets/open.webp'
+  claspDock.querySelector('strong').textContent=fastened?'Замок закрыт':'Замок открыт'
+  claspDock.querySelector('small').textContent=fastened?'Расстегнуть':'Застегнуть'
+}
+claspDock.addEventListener('click',()=>changeLock(!fastened,claspDock))
+document.addEventListener('temper-state',syncDock)
+syncDock()
+let dockPending=false
+function placeDock(){
+  if(dockPending)return
+  dockPending=true
+  requestAnimationFrame(()=>{
+    dockPending=false
+    const start=$('#meeting').getBoundingClientRect()
+    const end=$('#wear').getBoundingClientRect()
+    const trial=lab.getBoundingClientRect()
+    const visible=start.top<innerHeight*.45 && end.top>innerHeight*.7
+    // В интерактивной пробе уже есть собственная доступная кнопка.
+    const inTrial=trial.top<innerHeight*.65 && trial.bottom>innerHeight*.45
+    claspDock.hidden=!visible||inTrial
+  })
+}
+addEventListener('scroll',placeDock,{passive:true})
+addEventListener('resize',placeDock)
+placeDock()
 
 // A photograph of the garment is mapped onto a curved fabric surface.
 // A separate lining remains fixed under the folded outer material.
@@ -434,12 +473,6 @@ const packTabs=$$('.pack-tab'), shot=$('#pack-poster'), motionCanvas=$('#pack-mo
 const motionContext=motionCanvas.getContext('2d')
 // Restore the original full-density 3D sequence for opening the kit.
 const reel=new Image()
-const spinNumbers=[66,67,69,71,73,75,77,78]
-const spinSources=[
-  'assets/motion-66.webp','assets/motion-67.webp','assets/motion-69.webp',
-  'assets/motion-71.webp','assets/motion-73.webp','assets/motion-75.webp',
-  'assets/motion-77.webp','assets/motion-78.webp'
-]
 let ready=null,packStage=0,frame=1,ticket=0,generation=0,sideBack=false
 const packFrames=[1,20,42,66]
 const packPosts=['assets/package-closed.webp','assets/package-open.webp','assets/case-open.webp','assets/package-pin.webp']
@@ -453,7 +486,6 @@ const descriptions=[
   'Булавка из матового титана, 40 мм. Поверните её, чтобы увидеть пружину, иглу и замок с обратной стороны'
 ]
 const posterCache=new Map()
-const spinImages=[]
 function decode(img,src){
   img.src=src
   return img.decode?img.decode():new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject})
@@ -461,9 +493,6 @@ function decode(img,src){
 function loadCase(){
   if(ready)return ready
   const loads=[decode(reel,'assets/temper-unbox.webp').then(()=>true,()=>false)]
-  for(const src of spinSources){
-    const im=new Image();spinImages.push(im);loads.push(decode(im,src).then(()=>true,()=>false))
-  }
   for(const src of [...packPosts,backPost]){
     const im=new Image();posterCache.set(src,im);loads.push(decode(im,src).then(()=>true,()=>false))
   }
@@ -476,16 +505,12 @@ else setTimeout(loadCase,900)
 nextTo(caseButton,loadCase,'2400px')
 function drawPack(f){
   const w=motionCanvas.width,h=motionCanvas.height
+  if(!reel.naturalWidth)return
+  const i=Math.round(clampTo(f,1,90))-1
   motionContext.clearRect(0,0,w,h)
-  if(f<=66 && reel.naturalWidth){
-    const i=Math.round(f)-1
-    motionContext.drawImage(reel,(i%7)*512,Math.floor(i/7)*448,512,448,0,0,w,h)
-  }else{
-    let nearest=0
-    for(let i=1;i<spinNumbers.length;i++)if(Math.abs(spinNumbers[i]-f)<Math.abs(spinNumbers[nearest]-f))nearest=i
-    const im=spinImages[nearest]
-    if(im?.naturalWidth)motionContext.drawImage(im,0,0,w,h)
-  }
+  motionContext.imageSmoothingEnabled=true
+  motionContext.imageSmoothingQuality='high'
+  motionContext.drawImage(reel,(i%7)*512,Math.floor(i/7)*448,512,448,0,0,w,h)
 }
 function showPackPoster(n,back=false){
   shot.src=back?backPost:packPosts[n]
@@ -507,7 +532,7 @@ async function movePack(n,spin=false){
   pack.setAttribute('aria-busy','true')
   await loadCase()
   if(serial!==generation)return
-  if(!reel.naturalWidth||(target>66&&!spinImages.every(im=>im.naturalWidth))){settle();return}
+  if(!reel.naturalWidth){settle();return}
   pack.classList.add('moving')
   drawPack(from);motionCanvas.hidden=false;shot.hidden=true
   const start=performance.now()
@@ -565,17 +590,21 @@ function mineralLight(v){
   chargeVisual.style.setProperty('--delivered-light',String(1-v))
 }
 const chargeShots=$$('.charge-shot'), restore=$('.charge-restore')
-let chargeIndex=0, chargeFade=0
+let chargeIndex=0, chargeFade=0,chargeAnimation=null
 chargeShots[0].classList.add('active')
 function showShot(i){
   if(i===chargeIndex)return
   const old=chargeIndex;chargeIndex=i;clearTimeout(chargeFade)
+  chargeAnimation?.cancel()
   const fade=old>=1&&old<=4&&i>=1&&i<=4&&!reducedMotion.matches
   chargeShots.forEach((img,j)=>{
-    img.hidden=j!==i&&!(fade&&j===old);img.classList.toggle('active',j===i)
+    img.hidden=j!==i&&!(fade&&j===old);img.classList.toggle('active',j===i||(fade&&j===old))
     img.style.zIndex=j===i?'2':'1'
   })
-  if(fade)chargeFade=setTimeout(()=>{chargeShots.forEach((img,j)=>img.hidden=j!==chargeIndex)},320)
+  if(fade){
+    chargeAnimation=chargeShots[i].animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'})
+    chargeFade=setTimeout(()=>{chargeShots.forEach((img,j)=>{img.hidden=j!==chargeIndex;img.classList.toggle('active',j===chargeIndex)})},290)
+  }
 }
 function showCharge(percent){
   chargeTrack.setAttribute('aria-valuenow',String(percent))

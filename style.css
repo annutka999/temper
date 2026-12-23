@@ -2096,3 +2096,42 @@ footer .footer-body{padding-top:clamp(2.8rem,5vw,5rem)}
  .order .offer-detail .offer-line{margin-top:.25rem;flex-direction:column;align-items:stretch}
  .order .offer-detail .gift-entry{justify-content:center}
 }
+
+/* v75: instrument inspection and persistent clasp state */
+.study-meta{min-width:0}
+.study-lenses[hidden],.clasp-dock[hidden]{display:none}
+.study-lenses{display:flex;gap:0;justify-content:flex-end;margin-top:.85rem;border-bottom:1px solid #8195ac65}
+.study-lenses button{appearance:none;flex:0 1 auto;padding:.66rem .9rem;background:transparent;color:#c5d2e2;border:0;border-bottom:2px solid transparent;font:inherit;font-size:.84rem;white-space:nowrap;cursor:pointer;transition:color .25s,border-color .25s}
+.study-lenses button[aria-pressed="true"]{color:#f2f6fc;border-bottom-color:#b9d1e8}
+.study-lenses button:hover{color:white;background:#d3e6f009}
+.study-lenses button:focus-visible,.clasp-dock:focus-visible{outline:2px solid #c0dbff;outline-offset:3px}
+.clasp-dock{position:fixed;right:max(1.1rem,env(safe-area-inset-right));bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:.45rem;padding:.4rem .8rem .4rem .45rem;border:1px solid #9db3cb70;border-radius:.9rem;background:#111e2df2;color:#edf3fa;box-shadow:0 8px 35px #02071060;cursor:pointer;text-align:left;backdrop-filter:blur(16px);min-height:48px}
+.clasp-dock img{width:3.4rem;height:2.1rem;object-fit:contain}
+.clasp-dock span{display:grid;gap:.13rem}
+.clasp-dock strong{font:inherit;font-size:.76rem}
+.clasp-dock small{font-size:.77rem;color:#c3d6e8;text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:761px){.study-meta{justify-self:end;width:max-content;max-width:100%}.study-meta p{text-align:right;margin-left:auto}}
+@media(max-width:760px){.study-lenses{justify-content:stretch;margin-top:.55rem}.study-lenses button{flex:1;padding:.55rem .25rem;min-height:44px}.clasp-dock{right:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom));padding:.35rem .55rem}.clasp-dock img{width:2.6rem}.study .dock{margin-block:.65rem}}
+@media(prefers-reduced-motion:reduce){.study-lenses button{transition:none}}
+
+/* v77: the product stays whole; the lock status explains the effect. */
+.study-head h2{max-width:20ch;text-wrap:balance}
+.study-meta .study-spec{max-width:none;color:#b4d7ff;font-size:var(--control);letter-spacing:.01em}
+.study-meta .study-instruction{max-width:29ch;font-size:var(--body);line-height:1.45}
+.study-state{display:flex;align-items:flex-start;gap:.8rem;max-width:34rem;text-align:left}
+.study-state strong{display:block;color:#b4d7ff;font-size:clamp(1rem,1.5vw,1.3rem);margin-bottom:.28rem}
+.study-state p{margin:0;text-wrap:pretty;font-size:var(--body);line-height:1.45}
+.study-indicator{flex:none;width:.65rem;height:.65rem;border-radius:50%;margin-top:.45rem;background:#b4d7ff;box-shadow:0 0 .7rem #b4d7ff80;transition:background .3s,box-shadow .3s}
+body:not(.fastened) .study-indicator{background:#8693a0;box-shadow:none}
+body:not(.fastened) .study-state strong{color:#d0dbe8}
+.study #toggle{background:#dcebf0;color:#102334;border-color:#e4f0f3}
+.study #toggle[aria-pressed="false"]{background:#263b4a;color:#dcebf0;border-color:#8194a1}
+#revolve[hidden],#reset[hidden]{display:none!important}
+#object canvas{object-fit:fill}
+.model[data-renderer="poster"] .fallback{transition:opacity .20s ease}
+@media(min-width:761px){.study-head h2{font-size:clamp(2.8rem,5vw,5.4rem)}.study-meta .study-instruction{margin-left:auto;text-align:right}.study-foot .model-controls{gap:.65rem}.study-foot .model-controls #revolve{min-width:auto}}
+@media(max-width:760px){.study-meta .study-instruction{max-width:36ch;margin-top:.35rem}.study-state{gap:.6rem}.study-foot .model-controls{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5rem}.study-foot .model-controls #toggle,.study-foot .model-controls #revolve{min-width:0;min-height:44px}.study-foot .model-controls #reset{position:static;transform:none}.study-head h2{max-width:none}}
+
+/* Keep the pre-rendered movement close to its actual source resolution. */
+@media(min-width:761px){.set .pack-stage{height:clamp(20rem,43vh,29rem)}}
+.charge-visual .charge-shot{transition:none}
